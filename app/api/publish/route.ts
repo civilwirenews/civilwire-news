@@ -67,14 +67,25 @@ export async function POST(request: NextRequest) {
     request.headers.get("authorization");
 
   if (authorization !== `Bearer ${publishingSecret}`) {
-    return NextResponse.json(
-      {
-        success: false,
-        error: "Unauthorized.",
-      },
-      { status: 401 }
-    );
-  }
+  console.error("AUTH DEBUG", {
+    authorizationPresent: authorization !== null,
+    authorizationLength: authorization?.length ?? 0,
+    secretLoaded: !!publishingSecret,
+    secretLength: publishingSecret?.length ?? 0,
+    expectedLength: publishingSecret
+      ? `Bearer ${publishingSecret}`.length
+      : 0,
+    startsWithBearer: authorization?.startsWith("Bearer ") ?? false,
+  });
+
+  return NextResponse.json(
+    {
+      success: false,
+      error: "Unauthorized.",
+    },
+    { status: 401 }
+  );
+}
 
   let body: unknown;
 
